@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Testing / coverage
+htmlcov/
+.coverage
+.coverage.*
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# FastAPI Cloud
+# Files ignored by default in FastAPI Cloud deployments
+# You might not need to add these, but they serve as a reference
+.fastapicloudignore
+requirements.txt.in
+*~
+*.log
+.github/
+
+# Editors/IDEs
+.vscode/        # VS Code
+.idea/          # PyCharm/IntelliJ
+
+# OS generated files
+.DS_Store
+.Trash
+Thumbs.db
