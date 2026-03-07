@@ -1,20 +1,20 @@
-import json
-import random
-import string
 from typing import Annotated
-import pymongo
 
-import aiofiles
+from motor.motor_asyncio import AsyncIOMotorClient
+
+
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from starlette.responses import RedirectResponse
 
+from funcs import Shortener
+
 app = FastAPI()
 
 templates = Jinja2Templates(directory="templates")
 
-client = pymongo.AsyncMongoClient("mongodb://admin:password@localhost:27017/")
+client = AsyncIOMotorClient("mongodb://admin:password@localhost:27017/")
 shortener_db = client["url_shortener"]
 urls_collection = shortener_db["urls"]
 @app.get("/", response_class=HTMLResponse)
@@ -24,13 +24,7 @@ async def read_url_form(request: Request):
 
 @app.post("/")
 async def submit_url_form(long_url: Annotated[str, Form()]):
-    available_characters = string.ascii_letters + string.digits
-    short_url = ''.join(random.choices(available_characters, k=6))
-
-    while await urls_collection.find_one({"short_url": short_url}):
-        short_url = ''.join(random.choices(available_characters, k=6))
-    final_document = {"short_url": short_url, "long_url": long_url, "counter_clicks": 0}
-    await urls_collection.insert_one(final_document)
+    short_url = await Shortener.submit_url_form(urls_collection, long_url)
 
     return {"message": f"Your original {long_url} is now available at http://127.0.0.1:8000/{short_url}"}
 
